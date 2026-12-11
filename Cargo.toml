@@ -8,7 +8,10 @@ anyhow = "1.0.105"
 base64 = "0.23.1"
 chrono = "0.4.46"
 gpui = { package = "gpui-pre", version = "=0.3.16" }
-gpui_platform = { package = "gpui-pre-platform", version = "=0.3.16" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.16", features = [
+    "wayland",
+    "x11",
+] }
 gpui-component = { version = "0.13.0", features = [
     "tree-sitter-languages",
 ] }
