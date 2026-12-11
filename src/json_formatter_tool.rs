@@ -5,8 +5,13 @@ use gpui::{
 
 use gpui_component::StyledExt;
 use gpui_component::{
-    Disableable, button::Button, button::ButtonVariants, button::DropdownButton, h_flex,
-    highlighter::Language, input::InputState, input::TabSize, input::TextInput,
+    Disableable,
+    button::Button,
+    button::ButtonVariants,
+    button::DropdownButton,
+    h_flex,
+    highlighter::Language,
+    input::{Editor, EditorState, TabSize},
 };
 
 use serde::{Deserialize, Serialize};
@@ -21,7 +26,7 @@ pub struct SetIndentationSize(usize);
 
 pub struct JSONFormatterTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
+    editor: Entity<EditorState>,
     indentation_size: usize,
 }
 
@@ -32,8 +37,8 @@ impl JSONFormatterTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Json.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Json.name().to_string())
                 .line_number(true)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -148,7 +153,7 @@ impl Render for JSONFormatterTool {
                                     .disabled(value.is_empty())
                                     .on_click(cx.listener(Self::on_format_click)),
                             )
-                            .popup_menu(move |this, _, _| {
+                            .dropdown_menu(move |this, _, _| {
                                 this.label("Indentation Size")
                                     .menu_with_check(
                                         "2",
@@ -186,11 +191,10 @@ impl Render for JSONFormatterTool {
                     ),
             )
             .child(
-                TextInput::new(&self.editor)
+                Editor::new(&self.editor)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
     }
 }

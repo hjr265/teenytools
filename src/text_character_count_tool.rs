@@ -9,9 +9,7 @@ use gpui_component::{
     clipboard::Clipboard,
     h_flex,
     input::InputEvent,
-    input::InputState,
-    input::TextInput,
-    label::Label,
+    input::{Textarea, TextareaState},
     v_flex,
 };
 
@@ -19,7 +17,7 @@ use crate::Tool;
 
 pub struct TextCharacterCountTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
+    editor: Entity<TextareaState>,
     character_count: usize,
     _subscriptions: Vec<Subscription>,
 }
@@ -31,8 +29,7 @@ impl TextCharacterCountTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .multi_line()
+            TextareaState::new(window, cx)
                 .default_value("")
                 .placeholder("Text")
         });
@@ -122,9 +119,7 @@ impl Render for TextCharacterCountTool {
                     .child(div().px_4().when(character_count > 0, |this| {
                         this.child(
                             Clipboard::new("count-clipboard")
-                                .content(move |_, _| {
-                                    Label::new(format!("{} characters", character_count))
-                                })
+                                .label(format!("{} characters", character_count))
                                 .value_fn({
                                     move |_, _| SharedString::from(format!("{}", character_count))
                                 }),
@@ -144,11 +139,10 @@ impl Render for TextCharacterCountTool {
             )
             .child(
                 v_flex().id("source").w_full().flex_1().gap_2().child(
-                    TextInput::new(&self.editor)
+                    Textarea::new(&self.editor)
                         .h_full()
                         .font_family("Space Mono")
-                        .text_size(px(15.))
-                        .focus_bordered(false),
+                        .text_size(px(15.)),
                 ),
             )
     }

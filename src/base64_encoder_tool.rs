@@ -10,15 +10,15 @@ use gpui_component::{
     button::{Button, ButtonVariants},
     h_flex,
     highlighter::Language,
-    input::{InputState, TabSize, TextInput},
+    input::{Editor, EditorState, TabSize},
 };
 
 use crate::Tool;
 
 pub struct Base64EncoderTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
-    encoded: Entity<InputState>,
+    editor: Entity<EditorState>,
+    encoded: Entity<EditorState>,
 }
 
 impl Base64EncoderTool {
@@ -28,8 +28,8 @@ impl Base64EncoderTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -39,8 +39,8 @@ impl Base64EncoderTool {
                 .placeholder("Text")
         });
         let encoded = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -163,11 +163,10 @@ impl Render for Base64EncoderTool {
                     ),
             )
             .child(
-                TextInput::new(&self.editor)
+                Editor::new(&self.editor)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
             .child(
                 h_flex()
@@ -185,11 +184,10 @@ impl Render for Base64EncoderTool {
                     ),
             )
             .child(
-                TextInput::new(&self.encoded)
+                Editor::new(&self.encoded)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
     }
 }

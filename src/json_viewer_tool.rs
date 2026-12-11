@@ -8,15 +8,16 @@ use gpui_component::{
     button::{Button, ButtonVariants},
     h_flex,
     highlighter::Language,
-    input::{InputState, TabSize, TextInput},
-    ListItem, TreeItem, TreeState, tree,
+    input::{Editor, EditorState, TabSize},
+    list::ListItem,
+    tree::{TreeItem, TreeState, tree},
 };
 
 use crate::Tool;
 
 pub struct JSONViewerTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
+    editor: Entity<EditorState>,
     tree_state: Entity<TreeState>,
     view_mode: bool,
 }
@@ -28,8 +29,8 @@ impl JSONViewerTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Json.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Json.name().to_string())
                 .line_number(true)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -215,11 +216,10 @@ impl Render for JSONViewerTool {
             })
             .when(!self.view_mode, |this| {
                 this.child(
-                    TextInput::new(&self.editor)
+                    Editor::new(&self.editor)
                         .h_full()
                         .font_family("Space Mono")
-                        .text_size(px(15.))
-                        .focus_bordered(false),
+                        .text_size(px(15.)),
                 )
             })
     }

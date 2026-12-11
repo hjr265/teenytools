@@ -70,15 +70,17 @@ where
             ..Default::default()
         };
 
+        let root_title = title.clone();
         let window = cx
-            .open_window(options, |window, cx| {
+            .open_window(options, move |window, cx| {
                 window.set_rem_size(cx.theme().font_size);
 
                 let view = crate_view_fn(window, cx);
-                let root = cx.new(|cx| ToolRoot::new(title.clone(), view, window, cx));
+                let root = cx.new(|cx| ToolRoot::new(root_title.clone(), view, window, cx));
 
-                cx.new(|cx| Root::new(root.into(), window, cx))
+                cx.new(|cx| Root::new(root, window, cx))
             })
+            .await
             .expect("failed to open window");
 
         window

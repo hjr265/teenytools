@@ -1,11 +1,8 @@
-use gpui::{
-    App, Application, ClickEvent, Context, Entity, Subscription, Window, actions, div, prelude::*,
-    px, relative,
-};
+use gpui::{App, ClickEvent, Context, Entity, Subscription, Window, actions, div, prelude::*, px};
 use gpui_component::{
     ActiveTheme as _, Theme, h_flex,
-    input::{InputEvent, InputState, TextInput},
-    resizable::{ResizableState, h_resizable, resizable_panel},
+    input::{Input, InputEvent, InputState},
+    resizable::{h_resizable, resizable_panel},
     sidebar::{Sidebar, SidebarGroup, SidebarMenu, SidebarMenuItem},
     v_flex,
 };
@@ -18,7 +15,6 @@ struct Gallery {
     active_index: Option<usize>,
     sidebar_collapsed: bool,
     search_input: Entity<InputState>,
-    sidebar_state: Entity<ResizableState>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -89,7 +85,6 @@ impl Gallery {
             active_group_index: Some(0),
             active_index: Some(0),
             sidebar_collapsed: false,
-            sidebar_state: ResizableState::new(cx),
             _subscriptions,
         };
 
@@ -145,15 +140,15 @@ impl Render for Gallery {
                 ("".into(), "".into())
             };
 
-        h_resizable("gallery-container", self.sidebar_state.clone())
+        h_resizable("gallery-container")
             .child(
                 resizable_panel()
                     .size(px(255.))
                     .size_range(px(200.)..px(320.))
                     .child(
-                        Sidebar::left()
-                            .width(relative(1.))
-                            .border_width(px(0.))
+                        Sidebar::new("gallery-sidebar")
+                            .w_full()
+                            .border_0()
                             .collapsed(self.sidebar_collapsed)
                             .header(
                                 v_flex().w_full().gap_4().child(
@@ -164,9 +159,9 @@ impl Render for Gallery {
                                         .flex_1()
                                         .mx_1()
                                         .child(
-                                            TextInput::new(&self.search_input)
+                                            Input::new(&self.search_input)
                                                 .appearance(false)
-                                                .cleanable(),
+                                                .cleanable(true),
                                         ),
                                 ),
                             )
@@ -235,7 +230,7 @@ impl Render for Gallery {
 }
 
 fn main() {
-    let app = Application::new().with_assets(Assets);
+    let app = gpui_platform::application().with_assets(Assets);
 
     // Parse `cargo run -- <tool_name>`
     let name = std::env::args().nth(1);

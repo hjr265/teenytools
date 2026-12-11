@@ -12,7 +12,7 @@ use gpui_component::{
     button::{Button, ButtonVariants, DropdownButton},
     h_flex,
     highlighter::Language,
-    input::{InputState, TabSize, TextInput},
+    input::{Editor, EditorState, Input, InputState, TabSize},
 };
 
 use serde::Deserialize;
@@ -37,8 +37,8 @@ pub struct SetMimeTypeAutoDetect(bool);
 
 pub struct DataURLGeneratorTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
-    generated: Entity<InputState>,
+    editor: Entity<EditorState>,
+    generated: Entity<EditorState>,
     encoding: Encoding,
     mime_type_auto_detect: bool,
     mime_type: Entity<InputState>,
@@ -51,8 +51,8 @@ impl DataURLGeneratorTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -62,8 +62,8 @@ impl DataURLGeneratorTool {
                 .placeholder("Text")
         });
         let generated = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -208,7 +208,7 @@ impl Render for DataURLGeneratorTool {
                                     .disabled(value.is_empty())
                                     .on_click(cx.listener(Self::on_generate_click)),
                             )
-                            .popup_menu(move |this, _, _| {
+                            .dropdown_menu(move |this, _, _| {
                                 this.label("Encoding Size")
                                     .menu_with_check(
                                         "Base64",
@@ -241,14 +241,13 @@ impl Render for DataURLGeneratorTool {
                     ),
             )
             .when(!mime_type_auto_detect, |this| {
-                this.child(TextInput::new(&self.mime_type).focus_bordered(false))
+                this.child(Input::new(&self.mime_type).focus_bordered(false))
             })
             .child(
-                TextInput::new(&self.editor)
+                Editor::new(&self.editor)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
             .child(
                 h_flex().gap_2().child(
@@ -259,11 +258,10 @@ impl Render for DataURLGeneratorTool {
                 ),
             )
             .child(
-                TextInput::new(&self.generated)
+                Editor::new(&self.generated)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
     }
 }

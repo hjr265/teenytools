@@ -8,15 +8,15 @@ use gpui_component::{
     button::{Button, ButtonVariants},
     h_flex,
     highlighter::Language,
-    input::{InputState, TabSize, TextInput},
+    input::{Editor, EditorState, TabSize},
 };
 
 use crate::Tool;
 
 pub struct JSONDecoderTool {
     focus_handle: FocusHandle,
-    editor: Entity<InputState>,
-    decoded: Entity<InputState>,
+    editor: Entity<EditorState>,
+    decoded: Entity<EditorState>,
 }
 
 impl JSONDecoderTool {
@@ -26,8 +26,8 @@ impl JSONDecoderTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let editor = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -37,8 +37,8 @@ impl JSONDecoderTool {
                 .placeholder("Encoded JSON")
         });
         let decoded = cx.new(|cx| {
-            InputState::new(window, cx)
-                .code_editor(Language::Plain.name().to_string())
+            EditorState::new(window, cx)
+                .language(Language::Plain.name().to_string())
                 .line_number(false)
                 .tab_size(TabSize {
                     tab_size: 4,
@@ -161,11 +161,10 @@ impl Render for JSONDecoderTool {
                     ),
             )
             .child(
-                TextInput::new(&self.editor)
+                Editor::new(&self.editor)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
             .child(
                 h_flex()
@@ -183,11 +182,10 @@ impl Render for JSONDecoderTool {
                     ),
             )
             .child(
-                TextInput::new(&self.decoded)
+                Editor::new(&self.decoded)
                     .h_full()
                     .font_family("Space Mono")
-                    .text_size(px(15.))
-                    .focus_bordered(false),
+                    .text_size(px(15.)),
             )
     }
 }

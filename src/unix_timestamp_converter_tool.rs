@@ -10,7 +10,7 @@ use gpui_component::{
     button::{Button, ButtonVariants},
     clipboard::Clipboard,
     h_flex,
-    input::{InputState, TextInput},
+    input::{Input, InputState},
     label::Label,
 };
 
@@ -167,7 +167,7 @@ impl Render for UnixTimestampConverterTool {
                     ),
             )
             .child(
-                TextInput::new(&self.input)
+                Input::new(&self.input)
                     .text_size(px(15.))
                     .focus_bordered(false),
             )
@@ -184,7 +184,7 @@ impl Render for UnixTimestampConverterTool {
                             .gap_2()
                             .child(Label::new("UTC"))
                             .child(
-                                TextInput::new(&self.converted_utc)
+                                Input::new(&self.converted_utc)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(
@@ -194,7 +194,7 @@ impl Render for UnixTimestampConverterTool {
                             )
                             .child(Label::new("Local"))
                             .child(
-                                TextInput::new(&self.converted_local)
+                                Input::new(&self.converted_local)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(
@@ -210,7 +210,7 @@ impl Render for UnixTimestampConverterTool {
                             .gap_2()
                             .child(Label::new("Relative"))
                             .child(
-                                TextInput::new(&self.since_relative)
+                                Input::new(&self.since_relative)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(
@@ -233,7 +233,7 @@ impl Render for UnixTimestampConverterTool {
                             .gap_2()
                             .child(Label::new("Days Since Epoch"))
                             .child(
-                                TextInput::new(&self.days_since_epoch)
+                                Input::new(&self.days_since_epoch)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(
@@ -243,7 +243,7 @@ impl Render for UnixTimestampConverterTool {
                             )
                             .child(Label::new("Months Since Epoch"))
                             .child(
-                                TextInput::new(&self.months_since_epoch)
+                                Input::new(&self.months_since_epoch)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(
@@ -259,7 +259,7 @@ impl Render for UnixTimestampConverterTool {
                             .gap_2()
                             .child(Label::new("Day of Year"))
                             .child(
-                                TextInput::new(&self.day_of_year)
+                                Input::new(&self.day_of_year)
                                     .text_size(px(15.))
                                     .focus_bordered(false)
                                     .suffix(

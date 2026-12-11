@@ -12,8 +12,7 @@ use gpui_component::{ActiveTheme, Size, StyleSized, StyledExt};
 use gpui_component::{
     button::{Button, ButtonVariants},
     h_flex,
-    input::InputState,
-    input::TextInput,
+    input::{Textarea, TextareaState},
     v_flex,
 };
 
@@ -35,8 +34,8 @@ pub struct SetGranularity(Granularity);
 
 pub struct TextDifferenceTool {
     focus_handle: FocusHandle,
-    original: Entity<InputState>,
-    modified: Entity<InputState>,
+    original: Entity<TextareaState>,
+    modified: Entity<TextareaState>,
     granularity: Granularity,
     difference_text: String,
     difference_highlights: Vec<(Range<usize>, HighlightStyle)>,
@@ -49,14 +48,12 @@ impl TextDifferenceTool {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let original = cx.new(|cx| {
-            InputState::new(window, cx)
-                .multi_line()
+            TextareaState::new(window, cx)
                 .default_value("")
                 .placeholder("Original")
         });
         let modified = cx.new(|cx| {
-            InputState::new(window, cx)
-                .multi_line()
+            TextareaState::new(window, cx)
                 .default_value("")
                 .placeholder("Modified")
         });
@@ -219,7 +216,7 @@ impl Render for TextDifferenceTool {
                                             .primary()
                                             .on_click(cx.listener(Self::on_compare_click)),
                                     )
-                                    .popup_menu(move |this, _, _| {
+                                    .dropdown_menu(move |this, _, _| {
                                         this.label("Granularity")
                                             .menu_with_check(
                                                 "Character",
@@ -252,11 +249,10 @@ impl Render for TextDifferenceTool {
                     )
                     .child(
                         v_flex().id("origin").w_full().flex_1().gap_2().child(
-                            TextInput::new(&self.original)
+                            Textarea::new(&self.original)
                                 .h_full()
                                 .font_family("Space Mono")
-                                .text_size(px(15.))
-                                .focus_bordered(false),
+                                .text_size(px(15.)),
                         ),
                     )
                     .child(
@@ -276,11 +272,10 @@ impl Render for TextDifferenceTool {
                     )
                     .child(
                         v_flex().id("modified").w_full().flex_1().gap_2().child(
-                            TextInput::new(&self.modified)
+                            Textarea::new(&self.modified)
                                 .h_full()
                                 .font_family("Space Mono")
-                                .text_size(px(15.))
-                                .focus_bordered(false),
+                                .text_size(px(15.)),
                         ),
                     )
                 },
