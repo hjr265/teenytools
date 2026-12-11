@@ -72,6 +72,10 @@ impl Gallery {
                 ],
             ),
             (
+                "Web",
+                vec![ToolContainer::panel::<OpenGraphInspectorTool>(window, cx)],
+            ),
+            (
                 "Text",
                 vec![
                     ToolContainer::panel::<TextCharacterCountTool>(window, cx),
