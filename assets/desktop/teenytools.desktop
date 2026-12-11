@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=TeenyTools
+Exec=/usr/bin/teenytools
+Icon=teenytools
+Type=Application
+Categories=Utility;
+StartupWMClass=teenytools

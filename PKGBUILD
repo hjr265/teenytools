@@ -1,5 +1,5 @@
 # Maintainer: Mahmud Ridwan <m@hjr265.me>
-pkgname=utools
+pkgname=teenytools
 pkgver=0.1.0
 pkgrel=1
 epoch=
@@ -23,14 +23,14 @@ package() {
     cd "$srcdir/.."
 
     # Binary
-    install -Dm755 "target/release/utools" \
-        "$pkgdir/usr/bin/utools"
+    install -Dm755 "target/release/teenytools" \
+        "$pkgdir/usr/bin/teenytools"
 
     # Desktop Entry
-    install -Dm644 "assets/desktop/utools.desktop" \
-        "$pkgdir/usr/share/applications/utools.desktop"
+    install -Dm644 "assets/desktop/teenytools.desktop" \
+        "$pkgdir/usr/share/applications/teenytools.desktop"
 
     # Icon
-    install -Dm644 "assets/icons/utools_256.png" \
-        "$pkgdir/usr/share/icons/hicolor/256x256/apps/utools.png"
+    install -Dm644 "assets/icons/teenytools_256.png" \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/teenytools.png"
 }

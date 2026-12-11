@@ -1,8 +1,8 @@
-# μTools
+# TeenyTools
 
 A small utility suite for developers, built with Rust and [GPUI](https://gpui.rs).
 
-![μTools](assets/icons/utools.svg)
+![TeenyTools](assets/icons/teenytools.svg)
 
 ## Tools
 
@@ -42,12 +42,12 @@ Requires Rust (2024 edition), Clang, and `tree-sitter`.
 cargo build --release
 ```
 
-The binary will be at `target/release/utools`.
+The binary will be at `target/release/teenytools`.
 
 You can also open a specific tool directly from the command line:
 
 ```sh
-utools "Base64 Encoder"
+teenytools "Base64 Encoder"
 ```
 
 ## Installing (Arch Linux)

@@ -7,7 +7,7 @@ use gpui_component::{
     v_flex,
 };
 
-use utools::*;
+use teenytools::*;
 
 struct Gallery {
     tools: Vec<(&'static str, Vec<Entity<ToolContainer>>)>,
@@ -245,8 +245,8 @@ fn main() {
         Theme::sync_system_appearance(None, cx);
         Theme::global_mut(cx).font_family = "Space Grotesk".into();
         Theme::global_mut(cx).font_size = px(17.);
-        utools::create_new_window(
-            "μTools",
+        teenytools::create_new_window(
+            "TeenyTools",
             move |window, cx| Gallery::view(name.as_deref(), window, cx),
             cx,
         );

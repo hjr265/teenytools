@@ -6397,6 +6397,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "teenytools"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.23.1",
+ "chrono",
+ "gpui-component",
+ "gpui-pre",
+ "gpui-pre-platform",
+ "html-escape",
+ "percent-encoding",
+ "rust-embed",
+ "scraper",
+ "serde",
+ "serde_json",
+ "similar 3.2.1",
+ "ureq",
+ "url",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7327,27 +7348,6 @@ name = "utf_types"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
-
-[[package]]
-name = "utools"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64 0.23.1",
- "chrono",
- "gpui-component",
- "gpui-pre",
- "gpui-pre-platform",
- "html-escape",
- "percent-encoding",
- "rust-embed",
- "scraper",
- "serde",
- "serde_json",
- "similar 3.2.1",
- "ureq",
- "url",
-]
 
 [[package]]
 name = "uuid"

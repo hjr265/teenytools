@@ -182,7 +182,7 @@ fn http_agent() -> ureq::Agent {
         .into()
 }
 
-const USER_AGENT: &str = "Mozilla/5.0 (compatible; uTools OpenGraph Inspector)";
+const USER_AGENT: &str = "Mozilla/5.0 (compatible; TeenyTools OpenGraph Inspector)";
 
 /// Fetches the document at url and returns its body along with the final URL after redirects.
 fn fetch_html(url: &str) -> anyhow::Result<(String, Url)> {

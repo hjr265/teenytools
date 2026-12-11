@@ -72,7 +72,7 @@ impl Render for AppTitleBar {
                     .flex()
                     .items_center()
                     .gap_2()
-                    .child(img("icons/utools.svg").size(px(24.)))
+                    .child(img("icons/teenytools.svg").size(px(24.)))
                     .child(self.title.clone()),
             )
             .child(

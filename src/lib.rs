@@ -65,6 +65,7 @@ where
                 height: px(480.),
             }),
             kind: WindowKind::Normal,
+            app_id: Some("teenytools".into()),
             #[cfg(target_os = "linux")]
             window_background: gpui::WindowBackgroundAppearance::Transparent,
             #[cfg(target_os = "linux")]
